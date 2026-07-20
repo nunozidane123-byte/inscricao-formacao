@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Inscrição em Formação BIC</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f4f8;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(135deg, #6f35a5, #c13c8a);
+      color: white;
+      padding: 55px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 15px;
+      font-size: 38px;
+    }
+
+    header p {
+      max-width: 850px;
+      margin: auto;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .notice {
+      background: #fff3cd;
+      border-left: 5px solid #f0ad4e;
+      padding: 18px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .form-box {
+      background: white;
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+    }
+
+    form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #3b2b5a;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #d8d1df;
+      border-radius: 12px;
+      font-size: 15px;
+      color: #2a2140;
+      background: #faf7fb;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #7d5bad;
+      box-shadow: 0 0 0 4px rgba(125, 91, 173, 0.12);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6f35a5, #c13c8a);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(108, 52, 158, 0.22);
+    }
+
+    .small-note {
+      font-size: 14px;
+      color: #6a5c7d;
+    }
+
+    .form-success {
+      display: block;
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: #e9f7ef;
+      border: 1px solid #7cc08f;
+      color: #19492f;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 25px;
+      background: #2b123c;
+      color: white;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 40px 15px;
+      }
+
+      header h1 {
+        font-size: 28px;
+      }
+
+      header p {
+        font-size: 16px;
+      }
+
+      .form-box {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Inscrição em Ações de Formação e Capacitação</h1>
+    <p>
+      Formulário de manifestação de interesse em formações e sessões de capacitação
+      promovidas pelo Business Incubation Center - BIC.
+    </p>
+  </header>
+
+  <main class="container">
+
+    <div class="notice">
+      <strong>Nota:</strong>
+      Esta inscrição é para ações de formação/capacitação e não representa curso certificado
+      nem emissão automática de certificado.
+    </div>
+
+    <div class="form-box">
+      <div id="formSuccess" class="form-success" hidden>
+        <strong>Obrigado!</strong> Recebemos a sua manifestação de interesse. Iremos contactá-lo em breve.
+      </div>
+      <form id="registrationForm" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSf7Nud5KGHcRzwAXz0BCtWScjQmavJN7WgCt2sPv_um6-sadA/formResponse" method="POST" target="_blank">
+        <div class="field-group">
+          <label for="fullName">Nome completo</label>
+          <input id="fullName" name="entry.1234567890" type="text" placeholder="Ex.: João Silva" required />
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="email">E-mail de contacto</label>
+            <input id="email" name="entry.1234567891" type="email" placeholder="nome@exemplo.com" required />
+          </div>
+          <div class="field-group">
+            <label for="company">Instituição ou Empresa</label>
+            <input id="company" name="entry.1234567892" type="text" placeholder="Ex.: Empresa XYZ" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="courseInterest">Área de Interesse Principal</label>
+          <select id="courseInterest" name="entry.1234567893" required>
+            <option value="">Escolha uma opção</option>
+            <option value="Gestão e Empreendedorismo">Gestão e Empreendedorismo</option>
+            <option value="Marketing Digital e Vendas">Marketing Digital e Vendas</option>
+            <option value="Finanças e Contabilidade">Finanças e Contabilidade</option>
+            <option value="Inovação e Tecnologia">Inovação e Tecnologia</option>
+            <option value="Planeamento Estratégico">Planeamento Estratégico</option>
+            <option value="Outra">Outra</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label>Disponibilidade Horária Preferencial</label>
+          <div style="display: grid; gap: 10px;">
+            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+              <input type="checkbox" name="entry.1234567894" value="Manhã (09:00 - 12:00)" />
+              Manhã (09:00 - 12:00)
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+              <input type="checkbox" name="entry.1234567894" value="Tarde (14:00 - 17:00)" />
+              Tarde (14:00 - 17:00)
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+              <input type="checkbox" name="entry.1234567894" value="Pós-Laboral (Após as 18:00)" />
+              Pós-Laboral (Após as 18:00)
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="experience">Nível de Conhecimento na Área Escolhida</label>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <span style="font-size: 14px;">Iniciante</span>
+            <input type="range" id="experience" name="entry.1234567895" min="1" max="5" value="3" style="flex: 1; height: 6px;" />
+            <span style="font-size: 14px;">Avançado</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="heard">Como soube destas sessões de capacitação?</label>
+          <select id="heard" name="entry.1234567896" required>
+            <option value="">Selecionar</option>
+            <option value="Redes Sociais do BIC">Redes Sociais do BIC</option>
+            <option value="Email Institucional">Email Institucional</option>
+            <option value="Recomendação de Colega">Recomendação de Colega</option>
+            <option value="Site do BIC">Site do BIC</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="suggestions">Tem alguma necessidade de formação específica que gostaria de sugerir?</label>
+          <textarea id="suggestions" name="entry.1234567897" placeholder="Escreva aqui as suas sugestões..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Enviar manifestação de interesse</button>
+      </form>
+    </div>
+
+  </main>
+
+  <footer>
+    Business Incubation Center - BIC © 2026
+  </footer>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const successMessage = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      // Mostrar mensagem de sucesso
+      successMessage.hidden = false;
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Enviar para Google Forms após 1 segundo
+      setTimeout(() => {
+        form.submit();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
